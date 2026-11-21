@@ -1,0 +1,22 @@
+{
+  "grammars": [
+    {
+      "name": "neyuki",
+      "camelcase": "Neyuki",
+      "scope": "source.neyuki",
+      "path": ".",
+      "file-types": ["nyk"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Neyuki grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/neyuki-lang/editor-extensions"
+    }
+  }
+}

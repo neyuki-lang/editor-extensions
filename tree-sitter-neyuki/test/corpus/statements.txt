@@ -1,0 +1,99 @@
+================================================================================
+Local declarations with types
+================================================================================
+
+local x: number? = 1
+const limit = 10
+global appName = "demo"
+local a, b = 1, 2
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (variable_declaration
+    (binding
+      (identifier)
+      (optional_type
+        (primitive_type)))
+    (expression_list
+      (number)))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (number)))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (string
+        (string_content))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (binding
+      (identifier))
+    (expression_list
+      (number)
+      (number))))
+
+================================================================================
+Assignment, compound assignment and increments
+================================================================================
+
+a, b = b, a
+count += 1
+name ??= "x"
+w <<<= 4
+count++
+count--
+t[1] = nil
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (assignment_statement
+    (variable_list
+      (identifier)
+      (identifier))
+    (expression_list
+      (identifier)
+      (identifier)))
+  (compound_assignment
+    (identifier)
+    (number))
+  (compound_assignment
+    (identifier)
+    (string
+      (string_content)))
+  (compound_assignment
+    (identifier)
+    (number))
+  (increment_statement
+    (identifier))
+  (increment_statement
+    (identifier))
+  (assignment_statement
+    (variable_list
+      (bracket_index_expression
+        (identifier)
+        (number)))
+    (expression_list
+      (nil))))
+
+================================================================================
+Comments and decrement
+================================================================================
+
+-- a line comment
+x-- -- then a comment
+--[==[ a block ]] comment ]==]
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (comment)
+  (increment_statement
+    (identifier))
+  (comment)
+  (comment))

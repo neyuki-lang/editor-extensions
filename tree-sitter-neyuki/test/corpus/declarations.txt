@@ -1,0 +1,277 @@
+================================================================================
+Functions
+================================================================================
+
+local function area(w: number, h: number?): number
+    return w * h
+end
+function Vector:length(): number return 1 end
+function geometry.shapes.area(...: any): ...any return ... end
+local f = function(a) return a end
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (primitive_type))
+      (parameter
+        (identifier)
+        (optional_type
+          (primitive_type))))
+    (primitive_type)
+    (block
+      (return_statement
+        (expression_list
+          (binary_expression
+            (identifier)
+            (identifier))))))
+  (function_declaration
+    (method_index_expression
+      (identifier)
+      (identifier))
+    (parameters)
+    (primitive_type)
+    (block
+      (return_statement
+        (expression_list
+          (number)))))
+  (function_declaration
+    (dot_index_expression
+      (dot_index_expression
+        (identifier)
+        (identifier))
+      (identifier))
+    (parameters
+      (vararg_parameter
+        (primitive_type)))
+    (vararg_type
+      (primitive_type))
+    (block
+      (return_statement
+        (expression_list
+          (vararg_expression)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (function_definition
+        (parameters
+          (parameter
+            (identifier)))
+        (block
+          (return_statement
+            (expression_list
+              (identifier))))))))
+
+================================================================================
+Control flow
+================================================================================
+
+if a then b() elseif c then d() else e() end
+for i = 10, 1, -2 do print(i) end
+for k, v in t do continue end
+while x do break end
+repeat x = x - 1 until x == 0
+do local y = 1 end
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (if_statement
+    (identifier)
+    (block
+      (function_call
+        (identifier)
+        (arguments)))
+    (elseif_clause
+      (identifier)
+      (block
+        (function_call
+          (identifier)
+          (arguments))))
+    (else_clause
+      (block
+        (function_call
+          (identifier)
+          (arguments)))))
+  (for_statement
+    (identifier)
+    (number)
+    (number)
+    (unary_expression
+      (number))
+    (block
+      (function_call
+        (identifier)
+        (arguments
+          (identifier)))))
+  (for_in_statement
+    (name_list
+      (identifier)
+      (identifier))
+    (expression_list
+      (identifier))
+    (block
+      (continue_statement)))
+  (while_statement
+    (identifier)
+    (block
+      (break_statement)))
+  (repeat_statement
+    (block
+      (assignment_statement
+        (variable_list
+          (identifier))
+        (expression_list
+          (binary_expression
+            (identifier)
+            (number)))))
+    (binary_expression
+      (identifier)
+      (number)))
+  (do_statement
+    (block
+      (variable_declaration
+        (binding
+          (identifier))
+        (expression_list
+          (number))))))
+
+================================================================================
+Match and enum
+================================================================================
+
+enum Shape
+    Circle(r),
+    Square(a, b),
+    Empty,
+end
+match shape
+case Shape.Circle(r) if r > 1: print(r)
+case 1: return
+case _: print("other")
+default: print("none")
+end
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (enum_declaration
+    (identifier)
+    (enum_variant
+      (identifier)
+      (identifier))
+    (enum_variant
+      (identifier)
+      (identifier)
+      (identifier))
+    (enum_variant
+      (identifier)))
+  (match_statement
+    (identifier)
+    (match_case
+      (variant_pattern
+        (identifier)
+        (identifier)
+        (identifier))
+      (binary_expression
+        (identifier)
+        (number))
+      (block
+        (function_call
+          (identifier)
+          (arguments
+            (identifier)))))
+    (match_case
+      (number)
+      (block
+        (return_statement)))
+    (match_case
+      (wildcard_pattern)
+      (block
+        (function_call
+          (identifier)
+          (arguments
+            (string
+              (string_content))))))
+    (match_default
+      (block
+        (function_call
+          (identifier)
+          (arguments
+            (string
+              (string_content))))))))
+
+================================================================================
+Contextual keywords
+================================================================================
+
+type Point = { x: number, y: number }
+export type Handler = (event: ui.Event, string) -> (boolean, string?)
+type Map = { [string]: {number} } 
+print(type(x))
+local t = { type = 1, default = 2 }
+local function get() return default end
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (type_declaration
+    (identifier)
+    (record_type
+      (record_field
+        (property_identifier)
+        (primitive_type))
+      (record_field
+        (property_identifier)
+        (primitive_type))))
+  (type_declaration
+    (identifier)
+    (function_type
+      (parameter_types
+        (parameter_type
+          (identifier)
+          (qualified_type
+            (identifier)
+            (type_identifier)))
+        (parameter_type
+          (primitive_type)))
+      (tuple_type
+        (primitive_type)
+        (optional_type
+          (primitive_type)))))
+  (type_declaration
+    (identifier)
+    (map_type
+      (primitive_type)
+      (array_type
+        (primitive_type))))
+  (function_call
+    (identifier)
+    (arguments
+      (function_call
+        (identifier)
+        (arguments
+          (identifier)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (table_constructor
+        (field
+          (identifier)
+          (number))
+        (field
+          (identifier)
+          (number)))))
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (return_statement
+        (expression_list
+          (identifier))))))

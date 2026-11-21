@@ -1,0 +1,20 @@
+{
+  "name": "tree-sitter-neyuki",
+  "version": "0.1.0",
+  "description": "Neyuki grammar for tree-sitter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neyuki-lang/editor-extensions.git",
+    "directory": "tree-sitter-neyuki"
+  },
+  "keywords": ["tree-sitter", "parser", "neyuki"],
+  "files": ["grammar.js", "tree-sitter.json", "src/**", "queries/*"],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.25.10"
+  }
+}

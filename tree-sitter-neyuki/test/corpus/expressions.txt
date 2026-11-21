@@ -1,0 +1,139 @@
+================================================================================
+Strings
+================================================================================
+
+local a = "tab\tnew -- line\n"
+local b = 'it\'s'
+local c = [[raw ] text]]
+local d = [==[ x ]] ]==]
+local e = `{count} items, {count * 2} \{halves}`
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (string
+        (string_content
+          (escape_sequence)
+          (escape_sequence)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (string
+        (string_content
+          (escape_sequence)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (string
+        (string_content))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (string
+        (string_content))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (template_string
+        (interpolation
+          (identifier))
+        (string_content)
+        (interpolation
+          (binary_expression
+            (identifier)
+            (number)))
+        (string_content)
+        (escape_sequence)
+        (string_content)))))
+
+================================================================================
+Expressions
+================================================================================
+
+local x = not a and b or c ?? d
+local y = -x ^ 2 .. "s" .. #t
+local z = a ~= b and a != c
+local m = obj:method(1, 2).field[3]
+local tbl = { 1, 2; x = 1, ["k"] = 2, [k] = 3, }
+
+--------------------------------------------------------------------------------
+
+(chunk
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (binary_expression
+        (binary_expression
+          (unary_expression
+            (identifier))
+          (identifier))
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (binary_expression
+        (unary_expression
+          (binary_expression
+            (identifier)
+            (number)))
+        (binary_expression
+          (string
+            (string_content))
+          (unary_expression
+            (identifier))))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (identifier))
+        (binary_expression
+          (identifier)
+          (identifier)))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (bracket_index_expression
+        (dot_index_expression
+          (function_call
+            (identifier)
+            (identifier)
+            (arguments
+              (number)
+              (number)))
+          (identifier))
+        (number))))
+  (variable_declaration
+    (binding
+      (identifier))
+    (expression_list
+      (table_constructor
+        (field
+          (number))
+        (field
+          (number))
+        (field
+          (identifier)
+          (number))
+        (field
+          (string
+            (string_content))
+          (number))
+        (field
+          (identifier)
+          (number))))))
