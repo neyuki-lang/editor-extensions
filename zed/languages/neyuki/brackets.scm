@@ -1,0 +1,6 @@
+("(" @open ")" @close)
+("[" @open "]" @close)
+("{" @open "}" @close)
+((string "\"" @open "\"" @close) (#set! rainbow.exclude))
+((string "'" @open "'" @close) (#set! rainbow.exclude))
+((template_string "`" @open "`" @close) (#set! rainbow.exclude))

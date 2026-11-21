@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": [
+    "request",
+    "program"
+  ],
+  "properties": {
+    "request": {
+      "type": "string",
+      "enum": [
+        "launch"
+      ],
+      "description": "Neyuki scripts are always launched by the debugger."
+    },
+    "program": {
+      "type": "string",
+      "description": "The Neyuki file to run.",
+      "default": "$ZED_FILE"
+    },
+    "cwd": {
+      "type": "string",
+      "description": "Directory to run in. Defaults to the worktree root."
+    },
+    "stopOnEntry": {
+      "type": "boolean",
+      "description": "Pause on the first line.",
+      "default": false
+    }
+  }
+}

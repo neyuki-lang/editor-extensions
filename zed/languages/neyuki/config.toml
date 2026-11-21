@@ -1,0 +1,22 @@
+name = "Neyuki"
+grammar = "neyuki"
+path_suffixes = ["nyk"]
+line_comments = ["-- "]
+block_comment = { start = "--[[ ", prefix = "", end = " ]]", tab_size = 0 }
+tab_size = 4
+autoclose_before = ";:.,=}])>` \n\t\""
+first_line_pattern = '^#!.*\bneyuki\b'
+debuggers = ["neyuki"]
+brackets = [
+    { start = "{", end = "}", close = true, newline = true },
+    { start = "[", end = "]", close = true, newline = true },
+    { start = "(", end = ")", close = true, newline = true },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+    { start = "'", end = "'", close = true, newline = false, not_in = ["comment", "string"] },
+    { start = "`", end = "`", close = true, newline = false, not_in = ["comment", "string"] },
+]
+increase_indent_pattern = '^\s*((local\s+|const\s+|global\s+)*function\b.*|.*\bthen|.*\bdo|\s*else|\s*repeat|\s*(case|default)\b.*:|\s*match\b.*|\s*enum\b.*)\s*(--.*)?$'
+decrease_indent_pattern = '^\s*(end|else|elseif|until|case|default)\b'
+
+[overrides.string]
+completion_query_characters = ["-", "."]

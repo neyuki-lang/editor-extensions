@@ -1,0 +1,28 @@
+[
+  {
+    "label": "neyuki run $ZED_RELATIVE_FILE",
+    "command": "neyuki",
+    "args": ["run", "$ZED_FILE"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["neyuki-file"]
+  },
+  {
+    "label": "neyuki test",
+    "command": "neyuki",
+    "args": ["test"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "neyuki fmt $ZED_RELATIVE_FILE",
+    "command": "neyuki",
+    "args": ["fmt", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "on_success"
+  },
+  {
+    "label": "neyuki lint $ZED_RELATIVE_FILE",
+    "command": "neyuki",
+    "args": ["lint", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

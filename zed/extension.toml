@@ -1,0 +1,26 @@
+id = "neyuki"
+name = "Neyuki"
+version = "0.1.0"
+schema_version = 1
+authors = ["Neyuki"]
+description = "Neyuki language support: highlighting, outline, and completion, hover, diagnostics and debugging from the neyuki executable."
+repository = "https://github.com/neyuki-lang/editor-extensions"
+snippets = ["./snippets/neyuki.json"]
+
+[lib]
+kind = "Rust"
+version = "0.7.0"
+
+[grammars.neyuki]
+repository = "https://github.com/neyuki-lang/editor-extensions"
+rev = "b45036aba1fc3f1f744972195845061ed23672d9"
+path = "tree-sitter-neyuki"
+
+[language_servers.neyuki]
+name = "Neyuki"
+languages = ["Neyuki"]
+
+[language_servers.neyuki.language_ids]
+Neyuki = "neyuki"
+
+[debug_adapters.neyuki]
